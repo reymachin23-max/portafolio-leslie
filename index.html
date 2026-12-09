@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Leslie Galicia | Mechatronics &amp; Smart Automation Portfolio</title>
+  <meta name="description" content="Engineering portfolio of Leslie Lisbeth Galicia Huerta — Mechatronics &amp; Smart Automation student (Tec de Monterrey / Hochschule Harz) seeking a mandatory internship in Germany from 01.02.2027.">
+  <meta name="author" content="Leslie Lisbeth Galicia Huerta">
+  <meta name="theme-color" content="#0f172a">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Leslie Galicia | Mechatronics &amp; Smart Automation Portfolio">
+  <meta property="og:description" content="Robotics, digital twins, PLC automation and technical project management — available for a Pflichtpraktikum from 01.02.2027.">
+  <meta property="og:image" content="assets/img/schneider-01.jpg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Ctext x='32' y='41' font-family='monospace' font-size='26' font-weight='700' fill='white' text-anchor='middle'%3ELG%3C/text%3E%3C/svg%3E">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brand: {
+              50: '#f0f9ff',
+              100: '#e0f2fe',
+              200: '#bae6fd',
+              300: '#7dd3fc',
+              400: '#38bdf8',
+              500: '#0ea5e9',
+              600: '#0284c7',
+              700: '#0369a1',
+              900: '#0c4a6e',
+            },
+            slate: {
+              850: '#152033',
+              900: '#0f172a',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-brand-600 selection:text-white">
+
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-slate-900 focus:text-white" data-i18n="nav.skip">Skip to content</a>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 sm:left-auto sm:right-5 sm:translate-x-0 z-[70] no-print translate-y-4 opacity-0 hidden" role="status" aria-live="polite">
+    <div class="bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl border border-slate-700 flex items-center gap-3 text-sm font-medium">
+      <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+      <span id="toastMessage"></span>
+    </div>
+  </div>
+
+  <!-- ============================ STICKY NAVBAR ============================ -->
+  <header id="siteHeader" class="sticky top-0 z-50 glass-nav border-b border-slate-200/80 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 gap-3">
+        <!-- Brand -->
+        <a href="#top" class="flex items-center gap-2.5 group shrink-0">
+          <div class="w-9 h-9 rounded-lg bg-slate-900 text-white flex items-center justify-center font-mono font-bold text-sm group-hover:bg-brand-600 transition-colors">LG</div>
+          <div class="hidden min-[380px]:block">
+            <span class="font-bold text-slate-900 tracking-tight block leading-none">L. GALICIA</span>
+            <span class="font-mono text-[10px] text-brand-600 uppercase tracking-widest">Mechatronics</span>
+          </div>
+        </a>
+
+        <!-- Desktop Nav Links -->
+        <nav class="hidden lg:flex items-center gap-6 text-sm font-medium" aria-label="Main">
+          <a href="#about" class="nav-link" data-nav="about" data-i18n="nav.about">About</a>
+          <a href="#profile" class="nav-link" data-nav="profile" data-i18n="nav.profile">Strengths</a>
+          <a href="#projects" class="nav-link" data-nav="projects" data-i18n="nav.projects">Projects</a>
+          <a href="#skills" class="nav-link" data-nav="skills" data-i18n="nav.skills">Skills</a>
+          <a href="#certificates" class="nav-link" data-nav="certificates" data-i18n="nav.certs">Certificates</a>
+          <a href="#education" class="nav-link" data-nav="education" data-i18n="nav.education">Education</a>
+          <a href="#contact" class="nav-link" data-nav="contact" data-i18n="nav.contact">Contact</a>
+        </nav>
+
+        <!-- Controls -->
+        <div class="flex items-center gap-2">
+          <!-- Language Switcher -->
+          <div class="inline-flex items-center rounded-lg bg-slate-100 p-1 border border-slate-200" role="group" aria-label="Select language" data-i18n-aria="nav.lang">
+            <svg class="w-3.5 h-3.5 text-slate-400 mx-1 hidden sm:block" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+            <button type="button" class="lang-btn" data-lang="en" aria-pressed="true" lang="en" title="English">EN</button>
+            <button type="button" class="lang-btn" data-lang="de" aria-pressed="false" lang="de" title="Deutsch">DE</button>
+            <button type="button" class="lang-btn" data-lang="es" aria-pressed="false" lang="es" title="Español">ES</button>
+          </div>
+
+          <!-- Mobile Menu Button -->
+          <button type="button" id="mobileMenuBtn" class="lg:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100" aria-controls="mobileMenu" aria-expanded="false" aria-label="Open navigation menu" data-i18n-aria="nav.menu">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Menu -->
+      <nav id="mobileMenu" class="hidden lg:hidden pb-4 pt-2 border-t border-slate-100 grid grid-cols-2 gap-1" aria-label="Mobile">
+        <a href="#about" class="mobile-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100" data-nav="about" data-i18n="nav.about">About</a>
+        <a href="#profile" class="mobile-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100" data-nav="profile" data-i18n="nav.profile">Strengths</a>
+        <a href="#projects" class="mobile-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100" data-nav="projects" data-i18n="nav.projects">Projects</a>
+        <a href="#skills" class="mobile-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100" data-nav="skills" data-i18n="nav.skills">Skills</a>
+        <a href="#certificates" class="mobile-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100" data-nav="certificates" data-i18n="nav.certs">Certificates</a>
+        <a href="#education" class="mobile-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100" data-nav="education" data-i18n="nav.education">Education</a>
+        <a href="#contact" class="mobile-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100" data-nav="contact" data-i18n="nav.contact">Contact</a>
+      </nav>
+    </div>
+    <div id="scrollProgress" aria-hidden="true"></div>
+  </header>
+
+  <main id="main">
+
+  <!-- ============================ HERO ============================ -->
+  <section id="top" class="bg-blueprint border-b border-slate-200/80 pt-12 pb-16 lg:pt-20 lg:pb-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+        <!-- Hero Text -->
+        <div class="lg:col-span-8 space-y-6">
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs sm:text-sm font-medium shadow-sm">
+            <span class="relative flex h-2.5 w-2.5 shrink-0">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+            </span>
+            <span data-i18n="hero.badge">Available for Mandatory Internship (Pflichtpraktikum) from 01.02.2027 • Flexible dates</span>
+          </div>
+
+          <div class="space-y-3">
+            <p class="font-mono text-xs sm:text-sm text-brand-600 font-semibold uppercase tracking-wider" data-i18n="hero.kicker">Dual Degree Mechatronics &amp; Smart Automation • Wernigerode, Germany</p>
+            <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight leading-[1.1]">
+              Leslie Lisbeth <span class="text-brand-600">Galicia Huerta</span>
+            </h1>
+            <p class="text-base sm:text-lg text-slate-600 max-w-2xl leading-relaxed" data-i18n="hero.subtitle">7th-semester Mechatronics Engineering student (Tecnológico de Monterrey / Hochschule Harz) specializing in industrial robotics, digital twins, PLC automation, and technical project management.</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 pt-1 no-print">
+            <a href="#projects" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm shadow-md shadow-brand-600/20 transition-all">
+              <span data-i18n="hero.ctaProjects">Explore Engineering Projects</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+            </a>
+            <a href="#contact" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white hover:bg-slate-100 text-slate-900 font-semibold text-sm border border-slate-300 transition-all">
+              <span data-i18n="hero.ctaContact">Get in Touch</span>
+            </a>
+            <button type="button" id="printBtn" class="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium text-sm transition-all">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
+              <span data-i18n="hero.ctaPrint">Print / PDF Portfolio</span>
+            </button>
+            <a href="https://www.linkedin.com/in/leslie-galicia-972665385" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-[#0A66C2] hover:bg-[#004182] text-white font-semibold text-sm shadow-sm transition-all">
+              <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"/></svg>
+              <span>LinkedIn</span>
+            </a>
+          </div>
+
+          <!-- Key Metrics Dashboard -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4">
+            <div class="bg-white p-3.5 rounded-xl border border-slate-200/90 shadow-sm">
+              <div class="font-mono text-xl sm:text-2xl font-bold text-brand-600">-81.7%</div>
+              <div class="text-xs text-slate-500 mt-0.5" data-i18n="metrics.cycle">Cycle Time (Schneider Cell)</div>
+            </div>
+            <div class="bg-white p-3.5 rounded-xl border border-slate-200/90 shadow-sm">
+              <div class="font-mono text-xl sm:text-2xl font-bold text-slate-900">UR e-Series</div>
+              <div class="text-xs text-slate-500 mt-0.5" data-i18n="metrics.ur">Core, Pro &amp; App Certified</div>
+            </div>
+            <div class="bg-white p-3.5 rounded-xl border border-slate-200/90 shadow-sm">
+              <div class="font-mono text-xl sm:text-2xl font-bold text-slate-900">2.2 DE</div>
+              <div class="text-xs text-slate-500 mt-0.5" data-i18n="metrics.gpa">GPA (88/100 Tec de Mty)</div>
+            </div>
+            <div class="bg-white p-3.5 rounded-xl border border-slate-200/90 shadow-sm">
+              <div class="font-mono text-xl sm:text-2xl font-bold text-slate-900">ES/EN/DE</div>
+              <div class="text-xs text-slate-500 mt-0.5" data-i18n="metrics.lang">Native / B2 / B1–B2</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Profile Card -->
+        <div class="lg:col-span-4">
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-lg p-5 relative overflow-hidden max-w-sm mx-auto lg:max-w-none">
+            <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-slate-900 via-brand-600 to-emerald-500"></div>
+            <div class="relative aspect-square w-full rounded-xl overflow-hidden bg-slate-100 border border-slate-200">
+              <img id="profileImage" src="assets/img/profile.jpg" alt="Portrait of Leslie Lisbeth Galicia Huerta" data-i18n-alt="hero.photoAlt" class="w-full h-full object-cover object-top" fetchpriority="high">
+            </div>
+            <div class="mt-4 space-y-2.5 text-sm">
+              <div class="flex items-center justify-between gap-3 py-1.5 border-b border-slate-100">
+                <span class="text-slate-500 flex items-center gap-1.5">
+                  <svg class="w-4 h-4 text-brand-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                  <span data-i18n="profile.locLabel">Location</span>
+                </span>
+                <span class="font-medium text-slate-900">Wernigerode, DE</span>
+              </div>
+              <div class="flex items-center justify-between gap-3 py-1.5 border-b border-slate-100">
+                <span class="text-slate-500 flex items-center gap-1.5">
+                  <svg class="w-4 h-4 text-brand-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"></path></svg>
+                  <span data-i18n="profile.uniLabel">University</span>
+                </span>
+                <span class="font-medium text-slate-900">HS Harz / Tec Mty</span>
+              </div>
+              <div class="flex items-center justify-between gap-3 py-1.5 border-b border-slate-100">
+                <span class="text-slate-500 flex items-center gap-1.5">
+                  <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                  <span data-i18n="profile.startLabel">Internship Start</span>
+                </span>
+                <span class="font-mono font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">01.02.2027</span>
+              </div>
+              <div class="flex items-center justify-between gap-3 py-1.5">
+                <span class="text-slate-500 flex items-center gap-1.5">
+                  <span class="text-[#0A66C2]"><svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"/></svg></span>
+                  <span>LinkedIn</span>
+                </span>
+                <a href="https://www.linkedin.com/in/leslie-galicia-972665385" target="_blank" rel="noopener noreferrer" class="font-mono text-xs font-semibold text-brand-700 hover:text-brand-600 hover:underline truncate max-w-[175px]" title="linkedin.com/in/leslie-galicia-972665385">/in/leslie-galicia</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ 01 ABOUT ============================ -->
+  <section id="about" class="py-16 lg:py-24 bg-white border-b border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-12">
+        <span class="font-mono text-xs font-semibold uppercase tracking-wider text-brand-600" data-i18n="about.tag">01 // Engineering Profile &amp; Background</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1" data-i18n="about.title">Bridging Mechanical Design, Robotics &amp; Smart Automation</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div class="lg:col-span-7 space-y-5 text-slate-600 leading-relaxed">
+          <p data-i18n="about.p1">I am a seventh-semester Mechatronics Engineering student at Tecnológico de Monterrey (Mexico), currently completing an international dual-degree study stay in Smart Automation at Hochschule Harz in Wernigerode, Germany.</p>
+          <p data-i18n="about.p2">Through industry-partnered engineering projects with Schneider Electric and Manchester Robotics, I have gained hands-on experience across the full automation lifecycle.</p>
+          <p data-i18n="about.p3">I am seeking a mandatory internship (Pflichtpraktikum) starting February 1, 2027.</p>
+
+          <div class="pt-3 grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="font-semibold text-slate-900 text-sm" data-i18n="about.focus1Title">Robotic Cell Integration</div>
+              <p class="text-xs text-slate-500 mt-1" data-i18n="about.focus1Desc">Cobots (UR, Lexium), ABB &amp; KUKA kinematics, grippers &amp; safety concepts.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="font-semibold text-slate-900 text-sm" data-i18n="about.focus2Title">Digital Twins &amp; PLC</div>
+              <p class="text-xs text-slate-500 mt-1" data-i18n="about.focus2Desc">Process Simulate, RobotStudio, TIA Portal, HMI/SCADA 4.0 &amp; Machine Vision.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="font-semibold text-slate-900 text-sm" data-i18n="about.focus3Title">Technical Project Mgmt</div>
+              <p class="text-xs text-slate-500 mt-1" data-i18n="about.focus3Desc">BOM &amp; cost analysis, milestone planning, cross-functional leadership.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lab & Personal Gallery -->
+        <div class="lg:col-span-5 bg-slate-50 rounded-2xl border border-slate-200 p-5">
+          <div class="mb-4">
+            <h3 class="font-bold text-slate-900 text-sm" data-i18n="about.galleryTitle">Lab, Prototypes &amp; Life in Germany</h3>
+            <p class="text-xs text-slate-500" data-i18n="about.gallerySub">Snapshots from labs, robotics cells &amp; Wernigerode</p>
+          </div>
+          <div id="personalGalleryGrid" class="grid grid-cols-2 gap-3"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ 02 PROFILE & STRENGTHS ============================ -->
+  <section id="profile" class="py-16 lg:py-24 bg-blueprint border-b border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-12">
+        <span class="font-mono text-xs font-semibold uppercase tracking-wider text-brand-600" data-i18n="strengths.tag">02 // Professional Profile &amp; Strengths</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1" data-i18n="strengths.title">How I Think, Learn &amp; Work as an Engineer</h2>
+        <p class="text-sm sm:text-base text-slate-600 mt-3 leading-relaxed" data-i18n="strengths.intro">A closer look at my professional profile.</p>
+      </div>
+
+      <!-- Profile summary + facts -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-14">
+        <div class="lg:col-span-7 bg-slate-900 text-white rounded-2xl p-6 sm:p-8 relative overflow-hidden" data-reveal>
+          <div class="absolute -right-16 -top-16 w-56 h-56 rounded-full bg-brand-600/20 blur-2xl" aria-hidden="true"></div>
+          <span class="relative font-mono text-xs text-brand-400 uppercase tracking-wider" data-i18n="strengths.profileKicker">Professional Profile</span>
+          <h3 class="relative text-xl sm:text-2xl font-bold mt-1.5 leading-snug" data-i18n="strengths.profileTitle">Mechatronics engineer in training with an integration mindset</h3>
+          <p class="relative text-slate-300 text-sm sm:text-base leading-relaxed mt-4" data-i18n="strengths.profileText">I enjoy the moment when mechanics, electronics and software start working as one system.</p>
+          <div class="relative mt-6 flex flex-wrap gap-2">
+            <span class="px-2.5 py-1 rounded-md bg-slate-800 border border-slate-700 font-mono text-[11px] text-slate-200">Robotics</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-800 border border-slate-700 font-mono text-[11px] text-slate-200">PLC / SCADA</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-800 border border-slate-700 font-mono text-[11px] text-slate-200">Digital Twin</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-800 border border-slate-700 font-mono text-[11px] text-slate-200">Machine Vision</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-800 border border-slate-700 font-mono text-[11px] text-slate-200">SolidWorks</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-800 border border-slate-700 font-mono text-[11px] text-slate-200">Industry 4.0</span>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm p-6" data-reveal>
+          <dl class="divide-y divide-slate-100 text-sm">
+            <div class="py-3 first:pt-0 grid grid-cols-5 gap-3">
+              <dt class="col-span-2 text-slate-500" data-i18n="strengths.factType">Internship type</dt>
+              <dd class="col-span-3 font-medium text-slate-900" data-i18n="strengths.factTypeVal">Mandatory internship (Pflichtpraktikum)</dd>
+            </div>
+            <div class="py-3 grid grid-cols-5 gap-3">
+              <dt class="col-span-2 text-slate-500" data-i18n="strengths.factStart">Start</dt>
+              <dd class="col-span-3 font-mono font-semibold text-emerald-700" data-i18n="strengths.factStartVal">01.02.2027 • flexible</dd>
+            </div>
+            <div class="py-3 grid grid-cols-5 gap-3">
+              <dt class="col-span-2 text-slate-500" data-i18n="strengths.factDuration">Duration</dt>
+              <dd class="col-span-3 font-medium text-slate-900" data-i18n="strengths.factDurationVal">6 months • flexible</dd>
+            </div>
+            <div class="py-3 grid grid-cols-5 gap-3">
+              <dt class="col-span-2 text-slate-500" data-i18n="strengths.factFields">Target fields</dt>
+              <dd class="col-span-3 font-medium text-slate-900" data-i18n="strengths.factFieldsVal">Robotics • Industrial automation • Digital twins • Technical PM</dd>
+            </div>
+            <div class="py-3 grid grid-cols-5 gap-3">
+              <dt class="col-span-2 text-slate-500" data-i18n="strengths.factLocation">Location</dt>
+              <dd class="col-span-3 font-medium text-slate-900" data-i18n="strengths.factLocationVal">Germany-wide (currently Wernigerode)</dd>
+            </div>
+            <div class="py-3 last:pb-0 grid grid-cols-5 gap-3">
+              <dt class="col-span-2 text-slate-500" data-i18n="strengths.factLang">Working languages</dt>
+              <dd class="col-span-3 font-medium text-slate-900" data-i18n="strengths.factLangVal">Spanish (native) • English (B2) • German (B1–B2)</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+
+      <!-- Strengths block -->
+      <div class="rounded-3xl bg-white/70 border border-slate-200 p-5 sm:p-8">
+        <div class="max-w-3xl mb-8">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-50 border border-brand-100 text-brand-700 font-mono text-xs font-semibold uppercase tracking-wider">
+            <span class="w-1.5 h-1.5 rounded-full bg-brand-600"></span>
+            <span data-i18n="strengths.blockKicker">Strengths</span>
+          </span>
+          <h3 class="text-xl sm:text-2xl font-bold text-slate-900 mt-3" data-i18n="strengths.blockTitle">Adaptation, Continuous Learning &amp; Systems Thinking</h3>
+          <p class="text-sm text-slate-600 mt-2" data-i18n="strengths.blockSub">Three pillars that define how I approach engineering.</p>
+        </div>
+        <div id="strengthsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ 03 PROJECTS ============================ -->
+  <section id="projects" class="py-16 lg:py-24 bg-slate-50 border-b border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div class="max-w-3xl">
+          <span class="font-mono text-xs font-semibold uppercase tracking-wider text-brand-600" data-i18n="projects.tag">03 // Engineering Case Studies</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1" data-i18n="projects.title">Academic &amp; Industry-Partnered Projects</h2>
+          <p class="text-sm text-slate-600 mt-2" data-i18n="projects.subtitle">Every project is documented as a technical case study.</p>
+        </div>
+
+        <div class="flex flex-wrap gap-2 no-print" id="projectFilters" role="group" aria-label="Filter projects">
+          <button type="button" class="filter-btn" data-filter="all" aria-pressed="true"><span data-i18n="filter.all">All Projects</span> <span class="filter-count">(6)</span></button>
+          <button type="button" class="filter-btn" data-filter="automation" aria-pressed="false"><span data-i18n="filter.automation">Robotics &amp; Automation</span> <span class="filter-count"></span></button>
+          <button type="button" class="filter-btn" data-filter="embedded" aria-pressed="false"><span data-i18n="filter.embedded">ROS &amp; Autonomous</span> <span class="filter-count"></span></button>
+          <button type="button" class="filter-btn" data-filter="cad" aria-pressed="false"><span data-i18n="filter.cad">CAD &amp; Hardware</span> <span class="filter-count"></span></button>
+        </div>
+      </div>
+
+      <div id="projectsList" class="space-y-8 lg:space-y-10"></div>
+    </div>
+  </section>
+
+  <!-- ============================ 04 SKILLS & LANGUAGES ============================ -->
+  <section id="skills" class="py-16 lg:py-24 bg-white border-b border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-12">
+        <span class="font-mono text-xs font-semibold uppercase tracking-wider text-brand-600" data-i18n="skills.tag">04 // Technical Stack</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1" data-i18n="skills.title">Technical Skills &amp; Languages</h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-10">
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200" data-reveal>
+          <div class="w-10 h-10 rounded-xl bg-brand-600/10 text-brand-600 flex items-center justify-center mb-4">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"></path></svg>
+          </div>
+          <h3 class="font-bold text-slate-900 text-base mb-3" data-i18n="skills.cat1">Robotics &amp; Automation</h3>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="px-2.5 py-1 rounded-md bg-white border border-slate-200 text-xs font-medium text-slate-700" data-i18n="chip.abbKuka">ABB &amp; KUKA Robots</span>
+            <span class="px-2.5 py-1 rounded-md bg-white border border-slate-200 text-xs font-medium text-slate-700">Universal Robots</span>
+            <span class="px-2.5 py-1 rounded-md bg-white border border-slate-200 text-xs font-medium text-slate-700" data-i18n="chip.tia">Siemens TIA Portal (PLC)</span>
+            <span class="px-2.5 py-1 rounded-md bg-white border border-slate-200 text-xs font-medium text-slate-700" data-i18n="chip.vision">Machine Vision</span>
+            <span class="px-2.5 py-1 rounded-md bg-white border border-slate-200 text-xs font-medium text-slate-700" data-i18n="chip.twins">Digital Twins</span>
+            <span class="px-2.5 py-1 rounded-md bg-white border border-slate-200 text-xs font-medium text-slate-700">HMI / SCADA 4.0</span>
+          </div>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200" data-reveal>
+          <div class="w-10 h-10 rounded-xl bg-brand-600/10 text-brand-600 flex items-center justify-center mb-4">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path></svg>
+          </div>
+          <h3 class="font-bold text-slate-900 text-base mb-3" data-i18n="skills.cat2">Simulation &amp; 3D CAD</h3>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="px-2.5 py-1 rounded-md bg-white border border-slate-200 text-xs font-medium text-slate-700">ABB RobotStudio</span>
+            <span class="px-2.5 py-1 rounded-md bg-white border border-slate-200 text-xs font-medium text-slate-700">Siemens Process Simulate</span>
+            <span class="px-2.5 py-1 rounded-md bg-white border border-slate-200 text-xs font-medium text-slate-700">SolidWorks (3D CAD)</span>
+            <span class="px-2.5 py-1 rounded-md bg-white border border-slate-200 text-xs font-medium text-slate-700" data-i18n="chip.gripper">Gripper &amp; Cell Layout</span>
+            <span class="px-2.5 py-1 rounded-md bg-white border border-slate-200 text-xs font-medium text-slate-700" data-i18n="chip.print3d">3D Printing (PLA)</span>
+          </div>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200" data-reveal>
+          <div class="w-10 h-10 rounded-xl bg-brand-600/10 text-brand-600 flex items-center justify-center mb-4">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
+          </div>
+          <h3 class="font-bold text-slate-900 text-base mb-3" data-i18n="skills.cat3">Programming &amp; Embedded</h3>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="px-2.5 py-1 rounded-md bg-white border border-slate-200 text-xs font-medium text-slate-700">ROS (Robot Operating System)</span>
+            <span class="px-2.5 py-1 rounded-md bg-white border border-slate-200 text-xs font-medium text-slate-700" data-i18n="chip.python">Python (Basic)</span>
+            <span class="px-2.5 py-1 rounded-md bg-white border border-slate-200 text-xs font-medium text-slate-700" data-i18n="chip.matlab">MATLAB (Basic)</span>
+            <span class="px-2.5 py-1 rounded-md bg-white border border-slate-200 text-xs font-medium text-slate-700">STM32 Nucleo</span>
+            <span class="px-2.5 py-1 rounded-md bg-white border border-slate-200 text-xs font-medium text-slate-700">MS Office Suite</span>
+          </div>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200" data-reveal>
+          <div class="w-10 h-10 rounded-xl bg-brand-600/10 text-brand-600 flex items-center justify-center mb-4">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path></svg>
+          </div>
+          <h3 class="font-bold text-slate-900 text-base mb-3" data-i18n="skills.cat4">Engineering &amp; Mgmt.</h3>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="px-2.5 py-1 rounded-md bg-white border border-slate-200 text-xs font-medium text-slate-700" data-i18n="chip.integration">System Integration</span>
+            <span class="px-2.5 py-1 rounded-md bg-white border border-slate-200 text-xs font-medium text-slate-700" data-i18n="chip.bom">Bill of Materials (BOM)</span>
+            <span class="px-2.5 py-1 rounded-md bg-white border border-slate-200 text-xs font-medium text-slate-700" data-i18n="chip.cost">Cost &amp; Cycle Analysis</span>
+            <span class="px-2.5 py-1 rounded-md bg-white border border-slate-200 text-xs font-medium text-slate-700" data-i18n="chip.safety">Safety Concepts</span>
+            <span class="px-2.5 py-1 rounded-md bg-white border border-slate-200 text-xs font-medium text-slate-700" data-i18n="chip.planning">Project Planning</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Languages -->
+      <div class="bg-slate-50 rounded-2xl border border-slate-200 p-6 sm:p-7 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center" data-reveal>
+        <div class="lg:col-span-4">
+          <span class="font-mono text-xs text-brand-600 font-semibold uppercase tracking-wider" data-i18n="lang.badge">International Communication</span>
+          <h3 class="text-lg sm:text-xl font-bold text-slate-900 mt-0.5" data-i18n="lang.title">Language Proficiency</h3>
+          <p class="text-xs text-slate-500 mt-3" data-i18n="lang.note">Currently living and studying in Wernigerode, Germany, actively advancing German B2 fluency.</p>
+        </div>
+        <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-3 gap-5">
+          <div>
+            <div class="flex justify-between gap-2 text-sm font-medium mb-1.5">
+              <span class="text-slate-900" data-i18n="lang.es">Spanish</span>
+              <span class="font-mono text-xs text-slate-600 text-right" data-i18n="lang.esLevel">Native (C2)</span>
+            </div>
+            <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden"><div class="h-full bg-slate-900 rounded-full w-full"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between gap-2 text-sm font-medium mb-1.5">
+              <span class="text-slate-900" data-i18n="lang.en">English</span>
+              <span class="font-mono text-xs text-brand-700 font-semibold text-right" data-i18n="lang.enLevel">B2 (TOEFL Certified)</span>
+            </div>
+            <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden"><div class="h-full bg-brand-600 rounded-full w-[82%]"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between gap-2 text-sm font-medium mb-1.5">
+              <span class="text-slate-900" data-i18n="lang.de">German</span>
+              <span class="font-mono text-xs text-emerald-700 font-semibold text-right" data-i18n="lang.deLevel">B1 (Goethe) • B2.1 Certified</span>
+            </div>
+            <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden"><div class="h-full bg-emerald-600 rounded-full w-[70%]"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ 05 CERTIFICATES ============================ -->
+  <section id="certificates" class="py-16 lg:py-24 bg-slate-50 border-b border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-12">
+        <span class="font-mono text-xs font-semibold uppercase tracking-wider text-brand-600" data-i18n="certs.tag">05 // Certifications</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1" data-i18n="certs.title">Certifications &amp; Training</h2>
+        <p class="text-sm text-slate-600 mt-2" data-i18n="certs.subtitle">Verified language levels and technical training.</p>
+      </div>
+
+      <!-- Category 1: Languages -->
+      <div class="mb-12">
+        <div class="flex items-center gap-3 mb-5">
+          <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"></path></svg>
+          </div>
+          <div class="flex-1 min-w-0">
+            <h3 class="font-bold text-slate-900 text-lg leading-tight"><span class="font-mono text-emerald-600 text-sm mr-1">A.</span><span data-i18n="certs.catLang">Language Certifications</span></h3>
+            <p class="text-xs text-slate-500" data-i18n="certs.catLangSub">Communication in international engineering teams</p>
+          </div>
+          <span id="certLangCount" class="font-mono text-sm font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-lg">3</span>
+        </div>
+        <div id="certLangGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      </div>
+
+      <!-- Category 2: Technical -->
+      <div>
+        <div class="flex items-center gap-3 mb-5">
+          <div class="w-10 h-10 rounded-xl bg-brand-600 text-white flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"></path></svg>
+          </div>
+          <div class="flex-1 min-w-0">
+            <h3 class="font-bold text-slate-900 text-lg leading-tight"><span class="font-mono text-brand-600 text-sm mr-1">B.</span><span data-i18n="certs.catTech">Previous / Technical Certifications</span></h3>
+            <p class="text-xs text-slate-500" data-i18n="certs.catTechSub">Courses, software, tools &amp; industry training</p>
+          </div>
+          <span id="certTechCount" class="font-mono text-sm font-bold text-brand-700 bg-brand-50 border border-brand-100 px-2.5 py-1 rounded-lg">3</span>
+        </div>
+        <div id="certTechGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ 06 EDUCATION & LEADERSHIP ============================ -->
+  <section id="education" class="py-16 lg:py-24 bg-white border-b border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-12">
+        <span class="font-mono text-xs font-semibold uppercase tracking-wider text-brand-600" data-i18n="edu.tag">06 // Academic &amp; Leadership Track</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1" data-i18n="edu.title">Dual-Degree Education &amp; Leadership</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <div class="space-y-5">
+          <h3 class="font-mono text-sm font-bold text-slate-900 uppercase tracking-wider flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-brand-600"></span>
+            <span data-i18n="edu.col1">Higher Education (Dual Degree)</span>
+          </h3>
+
+          <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 shadow-sm" data-reveal>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="font-mono text-xs font-semibold px-2.5 py-1 rounded-md bg-brand-50 text-brand-700" data-i18n="edu.harzDate">Since 09/2026</span>
+              <span class="text-xs font-medium text-slate-500" data-i18n="edu.harzLoc">Wernigerode, Germany</span>
+            </div>
+            <h4 class="text-lg font-bold text-slate-900">Hochschule Harz – University of Applied Sciences</h4>
+            <p class="text-sm font-medium text-brand-600 mt-0.5" data-i18n="edu.harzProg">Study Stay in Smart Automation</p>
+            <ul class="mt-3 space-y-1.5 text-sm text-slate-600 list-disc list-inside">
+              <li data-i18n="edu.harz1">Modules: Industry 4.0, Microsystems &amp; Semiconductors, Technology &amp; Sustainability, Technology Assessment, Cleanroom Technology.</li>
+              <li data-i18n="edu.harz2">Hands-on laboratory work on Solar Hydrogen Production and Fuel Cell Systems.</li>
+              <li data-i18n="edu.harz3">Completed first half of intensive German B2 course (certified).</li>
+            </ul>
+          </div>
+
+          <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 shadow-sm" data-reveal>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="font-mono text-xs font-semibold px-2.5 py-1 rounded-md bg-slate-200/70 text-slate-700" data-i18n="edu.tecDate">2023 – 07/2028 (Expected)</span>
+              <span class="text-xs font-medium text-slate-500" data-i18n="edu.tecLoc">Monterrey, Mexico</span>
+            </div>
+            <h4 class="text-lg font-bold text-slate-900">Tecnológico de Monterrey (ITESM)</h4>
+            <p class="text-sm font-medium text-brand-600 mt-0.5" data-i18n="edu.tecProg">B.Sc. in Mechatronics Engineering (Currently 7th Semester)</p>
+            <ul class="mt-3 space-y-1.5 text-sm text-slate-600 list-disc list-inside">
+              <li data-i18n="edu.tec1">Cumulative GPA: 88/100 (equivalent to 2.2 in the German grading system).</li>
+              <li data-i18n="edu.tec2">Challenge-based engineering curriculum with direct industrial partners (Schneider Electric, Manchester Robotics, John Deere).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="space-y-5">
+          <h3 class="font-mono text-sm font-bold text-slate-900 uppercase tracking-wider flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            <span data-i18n="edu.col2">Leadership &amp; Community Involvement</span>
+          </h3>
+
+          <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 shadow-sm space-y-5" data-reveal>
+            <div class="pb-4 border-b border-slate-200">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h4 class="font-bold text-slate-900 text-base" data-i18n="lead.r1Title">Project Director – Mechatronics Student Group</h4>
+                <span class="font-mono text-xs text-slate-500">2025 – 2026</span>
+              </div>
+              <p class="text-xs text-brand-600 font-medium mt-0.5">Tecnológico de Monterrey</p>
+              <p class="text-sm text-slate-600 mt-2" data-i18n="lead.r1Desc">Planned and executed technical workshops, industry talks, and academic development events for Mechatronics (IMT) and Biomedical (BME) engineering students.</p>
+            </div>
+            <div class="pb-4 border-b border-slate-200">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h4 class="font-bold text-slate-900 text-base" data-i18n="lead.r2Title">Student Council Captain</h4>
+                <span class="font-mono text-xs text-slate-500">2021 – 2023</span>
+              </div>
+              <p class="text-xs text-brand-600 font-medium mt-0.5">Universidad Tecmilenio</p>
+              <p class="text-sm text-slate-600 mt-2" data-i18n="lead.r2Desc">Represented the student body, coordinated initiatives with university administration, and led cross-functional event teams.</p>
+            </div>
+            <div class="pb-4 border-b border-slate-200">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h4 class="font-bold text-slate-900 text-base" data-i18n="lead.r3Title">Youth Group Director</h4>
+                <span class="font-mono text-xs text-slate-500">2022 – 2023</span>
+              </div>
+              <p class="text-sm text-slate-600 mt-1.5" data-i18n="lead.r3Desc">Organized community projects, workshops, and goal-oriented team planning for youth programs.</p>
+            </div>
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h4 class="font-bold text-slate-900 text-base" data-i18n="lead.r4Title">Basic Robotics Teacher (Social Service)</h4>
+                <span class="font-mono text-xs text-slate-500">2022</span>
+              </div>
+              <p class="text-sm text-slate-600 mt-1.5" data-i18n="lead.r4Desc">Taught introductory robotics, sensors, and logic fundamentals to public junior high school students.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ 07 CONTACT ============================ -->
+  <section id="contact" class="py-16 lg:py-24 bg-slate-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bg-slate-900 rounded-3xl p-6 sm:p-10 lg:p-12 text-white shadow-xl overflow-hidden relative">
+        <div class="absolute -left-24 -bottom-24 w-72 h-72 rounded-full bg-brand-600/20 blur-3xl" aria-hidden="true"></div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative z-10">
+          <div class="lg:col-span-6 space-y-5">
+            <span class="font-mono text-xs font-semibold uppercase tracking-wider text-brand-400 block" data-i18n="contact.tag">07 // Contact</span>
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 font-mono text-xs">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              <span data-i18n="contact.badge">Pflichtpraktikum • Available 01.02.2027</span>
+            </span>
+            <h2 class="text-2xl sm:text-4xl font-bold tracking-tight" data-i18n="contact.title">Ready to Contribute to Your Automation &amp; Robotics Team</h2>
+            <p class="text-slate-300 text-sm sm:text-base leading-relaxed" data-i18n="contact.subtitle">Currently based in Wernigerode, Germany and open to mandatory internship opportunities nationwide.</p>
+
+            <div class="space-y-3 pt-2">
+              <div class="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-xl bg-slate-800/90 border border-slate-700">
+                <a href="mailto:lesliegalicia1000@gmail.com" class="flex items-center gap-3 min-w-0 hover:text-brand-300">
+                  <svg class="w-5 h-5 text-brand-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                  <span class="font-mono text-xs sm:text-sm text-slate-200 break-all">lesliegalicia1000@gmail.com</span>
+                </a>
+                <button type="button" id="copyEmailBtn" class="no-print px-3 py-1.5 rounded-lg bg-slate-700 hover:bg-brand-600 text-xs font-medium text-white transition-colors" data-i18n="contact.copy">Copy Email</button>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <a href="tel:+491728436383" class="flex items-center gap-3 p-3.5 rounded-xl bg-slate-800/90 border border-slate-700 hover:border-brand-500 transition-colors">
+                  <svg class="w-5 h-5 text-brand-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+                  <span class="font-mono text-xs sm:text-sm text-slate-200">+49 172 8436383</span>
+                </a>
+                <div class="flex items-center gap-3 p-3.5 rounded-xl bg-slate-800/90 border border-slate-700">
+                  <svg class="w-5 h-5 text-brand-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                  <span class="text-xs sm:text-sm text-slate-200" data-i18n="contact.location">Wernigerode, Saxony-Anhalt</span>
+                </div>
+              </div>
+              <a href="https://www.linkedin.com/in/leslie-galicia-972665385" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-slate-800/90 border border-slate-700 hover:border-brand-500 transition-colors group">
+                <div class="flex items-center gap-3 min-w-0">
+                  <span class="text-[#38bdf8] shrink-0"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"/></svg></span>
+                  <span class="font-mono text-xs sm:text-sm text-slate-200 group-hover:text-brand-300 truncate">linkedin.com/in/leslie-galicia-972665385</span>
+                </div>
+                <span class="text-xs font-medium text-brand-400 group-hover:text-brand-300 shrink-0 inline-flex items-center gap-1">
+                  <span data-i18n="contact.linkedin">LinkedIn Profile</span>
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                </span>
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 bg-slate-800/80 border border-slate-700 rounded-2xl p-6 no-print">
+            <h3 class="font-bold text-lg text-white mb-4" data-i18n="contact.formTitle">Send a Direct Inquiry</h3>
+            <form id="contactForm" class="space-y-3.5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div>
+                  <label for="contactName" class="block text-xs font-medium text-slate-300 mb-1" data-i18n="contact.nameLabel">Your Name / Company</label>
+                  <input type="text" id="contactName" required placeholder="e.g. Dr. Müller / Siemens AG" data-i18n-placeholder="contact.namePh" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-brand-500">
+                </div>
+                <div>
+                  <label for="contactTopic" class="block text-xs font-medium text-slate-300 mb-1" data-i18n="contact.topicLabel">Topic</label>
+                  <select id="contactTopic" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-brand-500">
+                    <option value="Pflichtpraktikum Robotics / Automation" data-i18n="contact.topic1">Internship: Robotics &amp; Automation</option>
+                    <option value="Pflichtpraktikum Project Management" data-i18n="contact.topic2">Internship: Technical Project Management</option>
+                    <option value="Interview / General Inquiry" data-i18n="contact.topic3">Interview / General Inquiry</option>
+                  </select>
+                </div>
+              </div>
+              <div>
+                <label for="contactMsg" class="block text-xs font-medium text-slate-300 mb-1" data-i18n="contact.msgLabel">Message</label>
+                <textarea id="contactMsg" rows="4" required placeholder="Hello Leslie, we reviewed your portfolio and would like to discuss an internship opportunity..." data-i18n-placeholder="contact.msgPh" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-brand-500"></textarea>
+              </div>
+              <button type="submit" class="w-full py-3 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-semibold text-sm transition-colors shadow-lg shadow-brand-600/20" data-i18n="contact.sendBtn">Compose Email to Leslie</button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <footer class="mt-10 pt-6 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 text-center sm:text-left">
+        <div data-i18n="footer.rights">© 2026 Leslie Lisbeth Galicia Huerta • Mechatronics &amp; Smart Automation Engineering</div>
+        <div class="flex flex-wrap items-center justify-center sm:justify-end gap-4">
+          <a href="https://www.linkedin.com/in/leslie-galicia-972665385" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 font-mono text-slate-600 hover:text-brand-600 transition-colors">
+            <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"/></svg>
+            <span>LinkedIn</span>
+          </a>
+          <span class="text-slate-300 hidden sm:inline">|</span>
+          <div class="font-mono" data-i18n="footer.loc">Wernigerode, Germany • Hochschule Harz / Tecnológico de Monterrey</div>
+        </div>
+      </footer>
+    </div>
+  </section>
+
+  </main>
+
+  <!-- Back to top -->
+  <a href="#top" id="backToTop" class="no-print fixed bottom-5 right-5 z-40 w-11 h-11 rounded-full bg-slate-900 hover:bg-brand-600 text-white shadow-lg flex items-center justify-center transition-colors" aria-label="Back to top" data-i18n-aria="footer.top">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7"></path></svg>
+  </a>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
