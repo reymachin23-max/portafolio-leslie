@@ -62,10 +62,21 @@
       },
       {
         src: "assets/img/gallery-05.jpg",
+        portrait: true,
+        badge: true,
         caption: {
           en: "German language certifications up to B1 level.",
           de: "Deutsch-Sprachzertifikate bis Niveau B1.",
           es: "Certificaciones de idioma alemán hasta nivel B1."
+        }
+      },
+      {
+        src: "assets/img/gallery-06.jpg",
+        portrait: true,
+        caption: {
+          en: "IMT 25th Anniversary • Mechatronics Engineering (Tec de Monterrey)",
+          de: "25. Jubiläum IMT • Mechatronik (Tec de Monterrey)",
+          es: "25.º Aniversario IMT • Ingeniería Mecatrónica (Tec de Monterrey)"
         }
       }
     ],
@@ -911,6 +922,352 @@
             ]
           }
         }
+      },
+
+      /* ===================== 7. HALF-CAR SUSPENSION MODELING ===================== */
+      {
+        id: "suspension",
+        category: "automation",
+        date: "06/2025",
+        partner: {
+          en: "Modeling & Automation • MR2023",
+          de: "Modellierung & Automatisierung • MR2023",
+          es: "Modelación y Automatización • MR2023"
+        },
+        metric: {
+          en: "¼ & ½ Vehicle Models • 3 Inputs (Vertical + Pitch)",
+          de: "¼- & ½-Fahrzeugmodelle • 3 Eingänge (Vertikal + Nicken)",
+          es: "2 modelos (¼ y ½ vehículo) • 3 entradas (Vertical + pitch)"
+        },
+        title: {
+          en: "Half-Car Suspension Modeling & Simulation",
+          de: "Modellierung & Simulation einer Halbfahrzeug-Aufhängung",
+          es: "Modelado de la suspensión de medio vehículo"
+        },
+        summary: {
+          en: "Mathematical modeling and MATLAB simulation of quarter-car and half-car suspension dynamics (vertical motion and pitch) under impulse, step and sinusoidal inputs to evaluate stiffness and damping parameters.",
+          de: "Mathematische Modellierung und MATLAB-Simulation der Vertikal- und Nickdynamik von Viertel- und Halbfahrzeug-Aufhängungen unter Impuls-, Sprung- und Sinusanregung zur Bewertung von Steifigkeit und Dämpfung.",
+          es: "Modelado matemático y simulación en MATLAB de la suspensión de cuarto y medio vehículo (dinámica vertical y cabeceo) ante entradas impulso, escalón y senoidal para evaluar rigidez y amortiguamiento."
+        },
+        tools: ["MATLAB", "Laplace Transform", "State-Space Modeling", "Transfer Functions", "Half-Car Dynamics", "Control Simulation"],
+        // If you add all 3 images (suspension-01.jpg .. suspension-03.jpg) to assets/img/, change to: imgs("suspension", 3)
+        media: imgs("suspension", 1),
+        caseStudy: {
+          challenge: {
+            en: [
+              "Selecting a vehicle suspension requires predicting how the vehicle responds to bumps and vibrations while balancing ride comfort, stability and cost."
+            ],
+            de: [
+              "Die Auswahl einer Fahrzeugaufhängung erfordert eine verlässliche Vorhersage des Fahrverhaltens bei Bodenwellen und Vibrationen – im Gleichgewicht zwischen Komfort, Stabilität und Kosten."
+            ],
+            es: [
+              "Elegir una suspensión exige predecir cómo responde el vehículo a baches y vibraciones, equilibrando confort, estabilidad y costo."
+            ]
+          },
+          objective: {
+            en: [
+              "Model a passive vehicle suspension and compare it against active and semi-active suspension solutions.",
+              "Scope: mathematical modeling and dynamic simulation, without building a physical prototype."
+            ],
+            de: [
+              "Modellierung einer passiven Fahrzeugaufhängung und Vergleich mit aktiven sowie semiaktiven Lösungen.",
+              "Umfang: mathematische Modelle und dynamische Simulationen ohne physischen Prototyp."
+            ],
+            es: [
+              "Modelar la suspensión pasiva y compararla con soluciones activas y semiactivas.",
+              "Alcance: modelos matemáticos y simulaciones, sin prototipo físico."
+            ]
+          },
+          solution: {
+            en: [
+              "Derived free-body diagrams and differential equations for the quarter-car (¼) suspension model.",
+              "Formulated state-space and transfer-function (Laplace) representations and cross-verified them against each other.",
+              "Built and simulated the half-car (½) suspension model in MATLAB capturing both vertical and pitch dynamics under three inputs (impulse, step and sinusoidal)."
+            ],
+            de: [
+              "Freikörperbilder und Differentialgleichungen für das Viertelfahrzeugmodell (¼) hergeleitet.",
+              "Zustandsraum- und Übertragungsfunktions-Darstellungen (Laplace) aufgestellt und gegeneinander verifiziert.",
+              "Halbfahrzeugmodell (½) mit Vertikal- und Nickdynamik in MATLAB aufgebaut und unter drei Anregungen (Impuls, Sprung und Sinus) simuliert."
+            ],
+            es: [
+              "Diagramas de cuerpo libre y ecuaciones diferenciales del modelo de ¼ de vehículo.",
+              "Espacio de estados y función de transferencia (Laplace), verificados entre sí.",
+              "Modelo de ½ vehículo con dinámica vertical y cabeceo, simulado en MATLAB bajo tres entradas (impulso, escalón y senoidal)."
+            ]
+          },
+          results: {
+            en: [
+              "The half-car (½) model predicts vehicle response more accurately than the quarter-car (¼) model by capturing pitch dynamics.",
+              "Simulation results highlighted stiffness and damping as the critical design parameters governing comfort and stability."
+            ],
+            de: [
+              "Das Halbfahrzeugmodell (½) sagt das Fahrzeugverhalten genauer voraus als das Viertelfahrzeugmodell (¼), da es die Nickdynamik berücksichtigt.",
+              "Die Simulationsergebnisse zeigten Steifigkeit und Dämpfung als kritische Auslegungsparameter für Komfort und Stabilität."
+            ],
+            es: [
+              "El modelo de ½ vehículo predice mejor que el de ¼ al incorporar la dinámica de cabeceo.",
+              "Los resultados muestran la rigidez y el amortiguamiento como parámetros críticos para equilibrar confort y estabilidad."
+            ]
+          },
+          contribution: {
+            en: [
+              "Two-person team project: worked on the mathematical modeling, MATLAB simulations and analysis of results."
+            ],
+            de: [
+              "Zweierteam: Mitarbeit an der mathematischen Modellierung, den MATLAB-Simulationen und der Auswertung der Ergebnisse."
+            ],
+            es: [
+              "Equipo de 2 personas: trabajé en el modelado, las simulaciones y el análisis de resultados."
+            ]
+          },
+          learnings: {
+            en: [
+              "A simple model helps build understanding; a more complete model helps make better engineering decisions.",
+              "Cross-checking state-space and transfer-function formulations strengthens confidence in dynamic simulation results."
+            ],
+            de: [
+              "Ein einfaches Modell hilft beim Verstehen; ein umfassenderes Modell hilft beim Entscheiden.",
+              "Der Abgleich zwischen Zustandsraum- und Übertragungsfunktionsmodell erhöht die Zuverlässigkeit dynamischer Simulationen."
+            ],
+            es: [
+              "Un modelo simple ayuda a entender; uno más completo ayuda a decidir.",
+              "Verificar entre sí el espacio de estados y la función de transferencia aumenta la confianza en los resultados de simulación."
+            ]
+          }
+        }
+      },
+
+      /* ===================== 8. TRACTOR CABIN TEMPERATURE CIRCUIT ===================== */
+      {
+        id: "cabin-temp",
+        category: "cad",
+        date: "12/2025",
+        partner: {
+          en: "John Deere • MR2005B",
+          de: "John Deere • MR2005B",
+          es: "John Deere • MR2005B"
+        },
+        metric: {
+          en: "LM35 + 3-Stage LM741 Circuit (MultiSim)",
+          de: "LM35 + 3-stufige LM741-Schaltung (MultiSim)",
+          es: "Sensor LM35 + 3 etapas con LM741 (MultiSim)"
+        },
+        title: {
+          en: "Tractor Cabin Temperature Control Circuit",
+          de: "Temperaturregelschaltung für eine Traktorkabine",
+          es: "Temperatura de una cabina"
+        },
+        summary: {
+          en: "Analog circuit with an LM35 temperature sensor and LM741 operational amplifiers in three stages (offset, amplification and comparison), simulated in MultiSim to switch a tractor cabin HVAC system on or off.",
+          de: "Analoge Schaltung mit LM35-Temperatursensor und LM741-Operationsverstärkern in drei Stufen (Offset, Verstärkung und Vergleich), simuliert in MultiSim zum Ein- und Ausschalten der Klimatisierung einer Traktorkabine.",
+          es: "Circuito con sensor LM35 y amplificadores 741 en tres etapas (offset, amplificación y comparación), simulado en MultiSim, para encender o apagar la climatización de la cabina de un tractor."
+        },
+        tools: ["MultiSim", "LM35 Sensor", "LM741 Op-Amp", "Analog Electronics", "Signal Conditioning", "Comparator Control"],
+        media: imgs("cabin-temp", 1),
+        caseStudy: {
+          challenge: {
+            en: [
+              "Automate switching a tractor cabin climate-control system on and off using an analog temperature sensor without requiring a microcontroller."
+            ],
+            de: [
+              "Automatisches Ein- und Ausschalten der Klimatisierung einer Traktorkabine mithilfe eines analogen Temperatursensors – ganz ohne Mikrocontroller."
+            ],
+            es: [
+              "Automatizar el encendido y apagado de la climatización de la cabina de un tractor a partir de un sensor analógico de temperatura, sin depender de un microcontrolador."
+            ]
+          },
+          objective: {
+            en: [
+              "Design and simulate in MultiSim an analog conditioning and comparator circuit that turns the LM35 temperature output into a reliable ON/OFF control signal for the cabin climate system."
+            ],
+            de: [
+              "Entwurf und MultiSim-Simulation einer analogen Signalaufbereitungs- und Komparatorschaltung, die das LM35-Temperatursignal in ein zuverlässiges EIN/AUS-Steuersignal für die Kabinenklimatisierung umwandelt."
+            ],
+            es: [
+              "Diseñar y simular en MultiSim un circuito analógico de acondicionamiento y comparación que convierta la salida del sensor LM35 en una señal confiable de encendido/apagado para la climatización de la cabina."
+            ]
+          },
+          solution: {
+            en: [
+              "Used an LM35 linear temperature sensor as the analog sensing stage.",
+              "Structured the circuit into three sequential LM741 operational amplifier stages: offset adjustment, signal amplification and threshold comparison.",
+              "Simulated the complete schematic in MultiSim to verify voltage levels, switching thresholds and ON/OFF activation of the cabin climate control."
+            ],
+            de: [
+              "Einsatz eines linearen LM35-Temperatursensors als analoge Messstufe.",
+              "Aufbau der Schaltung in drei aufeinanderfolgenden LM741-Operationsverstärkerstufen: Offset-Anpassung, Signalverstärkung und Schwellenwertvergleich.",
+              "Simulation des vollständigen Schaltplans in MultiSim zur Prüfung von Spannungspegeln, Schaltschwellen und dem EIN/AUS-Verhalten der Kabinenklimatisierung."
+            ],
+            es: [
+              "Uso de un sensor lineal de temperatura LM35 como etapa de sensado analógico.",
+              "Diseño del circuito en tres etapas secuenciales con amplificadores operacionales LM741: ajuste de offset, amplificación y comparación por umbral.",
+              "Simulación del esquemático completo en MultiSim para verificar niveles de voltaje, umbrales de disparo y encendido/apagado de la climatización de la cabina."
+            ]
+          },
+          results: {
+            en: [
+              "Validated MultiSim simulation demonstrating stable signal conditioning across all three LM741 stages and reliable ON/OFF switching for the tractor cabin HVAC control."
+            ],
+            de: [
+              "Validierte MultiSim-Simulation mit stabiler Signalaufbereitung über alle drei LM741-Stufen sowie zuverlässigem EIN/AUS-Schalten der Kabinenklimatisierung."
+            ],
+            es: [
+              "Simulación validada en MultiSim que confirma un acondicionamiento estable de la señal en las tres etapas con LM741 y un encendido/apagado confiable de la climatización de la cabina."
+            ]
+          },
+          contribution: {
+            en: [
+              "Developed in the Process Troubleshooting course (MR2005B) with John Deere: analog circuit design, three-stage LM741 sizing and MultiSim verification."
+            ],
+            de: [
+              "Entwickelt im Modul Prozess-Fehleranalyse (MR2005B) mit John Deere: Schaltungsentwurf, Auslegung der drei LM741-Stufen und Verifikation in MultiSim."
+            ],
+            es: [
+              "Desarrollado en la materia Solución de problemas de procesos (MR2005B) con John Deere: diseño del circuito analógico, dimensionamiento de las tres etapas con LM741 y verificación en MultiSim."
+            ]
+          },
+          learnings: {
+            en: [
+              "Separating offset, gain and comparison into modular op-amp stages makes analog signal conditioning easier to tune and troubleshoot.",
+              "Circuit simulation in MultiSim helps verify thresholds and catch design issues before hardware assembly."
+            ],
+            de: [
+              "Die Trennung in modulare Stufen für Offset, Verstärkung und Vergleich erleichtert die Abstimmung und Fehlersuche analoger Schaltungen.",
+              "Die Schaltungssimulation in MultiSim hilft, Schaltschwellen vorab zu prüfen und Entwurfsfehler vor dem Aufbau zu erkennen."
+            ],
+            es: [
+              "Separar el offset, la amplificación y la comparación en etapas modulares facilita ajustar y diagnosticar circuitos de acondicionamiento analógico.",
+              "Simular el circuito en MultiSim permite verificar umbrales y detectar errores de diseño antes del armado físico."
+            ]
+          }
+        }
+      },
+
+      /* ===================== 9. FURUTA ROTARY INVERTED PENDULUM ===================== */
+      {
+        id: "furuta-pendulum",
+        category: "automation",
+        date: "10/2025",
+        partner: {
+          en: "Control Systems Design • MR2025B (Quanser)",
+          de: "Regelungstechnik • MR2025B (Quanser)",
+          es: "Diseño de Sistemas de Control • MR2025B (Quanser)"
+        },
+        metric: {
+          en: "State-Space Pole Placement • HIL on Quanser QUBE-Servo 3",
+          de: "Zustandsrückführung (Polvorgabe) • HIL am Quanser QUBE-Servo 3",
+          es: "Realimentación de estados • HIL en Quanser QUBE-Servo 3"
+        },
+        title: {
+          en: "State-Feedback Control of a Rotary Inverted Pendulum (Furuta)",
+          de: "Zustandsregelung eines rotierenden inversen Pendels (Furuta)",
+          es: "Control por realimentación de estados de un péndulo invertido rotatorio (Furuta)"
+        },
+        summary: {
+          en: "First-principles state-space modeling, real-time Simulink HIL validation, and pole-placement state-feedback stabilization (gain matrix K) of a Quanser QUBE-Servo 3 Furuta pendulum targeting 6.81% overshoot and 1.54 s settling time.",
+          de: "Zustandsraummodellierung aus physikalischen Grundlagen, Echtzeit-HIL-Validierung in Simulink und Stabilisierung per Polvorgabe (Verstärkungsmatrix K) an einem Quanser QUBE-Servo 3 Furuta-Pendel für 6,81 % Überschwingen und 1,54 s Einschwingzeit.",
+          es: "Modelado en espacio de estados, validación en tiempo real (HIL) en Simulink y estabilización por realimentación de estados (matriz de ganancia K) de un péndulo de Furuta Quanser QUBE-Servo 3 para un sobreimpulso de 6.81 % y tiempo de asentamiento de 1.54 s."
+        },
+        tools: ["MATLAB / Simulink", "Quanser QUBE-Servo 3", "State-Space Control", "Pole Placement (Gain K)", "Hardware-in-the-Loop (HIL)", "Controllability Analysis"],
+        media: imgs("furuta", 4),
+        caseStudy: {
+          challenge: {
+            en: [
+              "The rotary inverted pendulum (Furuta pendulum) is an inherently unstable, nonlinear underactuated system where small modeling errors or poor gains quickly cause loss of vertical equilibrium.",
+              "Validating a linearized state-space model against the physical Quanser QUBE-Servo 3 requires accounting for gravity, friction and amplitude discrepancies outside the equilibrium point."
+            ],
+            de: [
+              "Das rotierende inverse Pendel (Furuta-Pendel) ist ein von Natur aus instabiles, nichtlineares unteraktuiertes System, bei dem geringe Modellfehler oder ungeeignete Verstärkungen rasch zum Verlust des aufrechten Gleichgewichts führen.",
+              "Die Validierung des linearisierten Zustandsraummodells an der realen Quanser-QUBE-Servo-3-Hardware erfordert die Bewertung von Nichtlinearitäten, Reibung und Amplitudenabweichungen."
+            ],
+            es: [
+              "El péndulo invertido rotatorio (péndulo de Furuta) es un sistema subactuado, no lineal e intrínsecamente inestable donde pequeños errores de modelado o ganancias inadecuadas hacen perder rápidamente el equilibrio vertical.",
+              "Validar el modelo linealizado en espacio de estados frente al Quanser QUBE-Servo 3 físico exige analizar discrepancias de amplitud causadas por gravedad, fricción y dinámicas no lineales fuera del punto de equilibrio."
+            ]
+          },
+          objective: {
+            en: [
+              "Obtain and experimentally validate the linear time-invariant (LTI) state-space representation (A, B, C, D) in the Pendulum DOWN / Crane configuration via Simulink HIL.",
+              "Design a state-feedback gain matrix K for the inverted configuration meeting time-domain specifications of 6.81% maximum overshoot (%MP) and 1.54 s settling time (tss).",
+              "Verify controllability, compute K via two independent analytical methods in MATLAB and validate upright stabilization on the physical Quanser plant."
+            ],
+            de: [
+              "Herleitung und experimentelle HIL-Validierung des linearen zeitinvarianten (LTI) Zustandsraummodells (A, B, C, D) in der hängenden Konfiguration in Simulink.",
+              "Entwurf einer Zustandsrückführungs-Verstärkungsmatrix K für die inverse Konfiguration mit den Zeitbereichsvorgaben 6,81 % Überschwingen (%MP) und 1,54 s Einschwingzeit (tss).",
+              "Prüfung der Steuerbarkeit, Berechnung von K über zwei unabhängige Verfahren in MATLAB und experimentelle Validierung der aufrechten Stabilisierung am Quanser-System."
+            ],
+            es: [
+              "Obtener y validar experimentalmente la representación lineal invariante en el tiempo (LTI) en espacio de estados (A, B, C, D) en configuración colgante (Pendulum DOWN) mediante Simulink HIL.",
+              "Diseñar una matriz de ganancia K por realimentación de estados para la configuración invertida cumpliendo las especificaciones de 6.81 % de sobreimpulso (%MP) y 1.54 s de tiempo de asentamiento (tss).",
+              "Verificar la controlabilidad, calcular K con dos métodos analíticos independientes en MATLAB y validar la estabilización vertical en el equipo físico Quanser."
+            ]
+          },
+          solution: {
+            en: [
+              "Linearized the first-principles equations of motion around equilibrium (θ = 0, α = 0) and validated the 4-state model against the Quanser QUBE-Servo 3 in Simulink HIL using a 1 V, 1 Hz square-wave excitation.",
+              "Mapped the performance specs (%MP = 6.81%, tss = 1.54 s) into desired closed-loop poles: dominant pair P1,2 = -2.5974 ± j3.0367 (ζ ≈ 0.65, ωn ≈ 3.996 rad/s) plus fast non-dominant poles P3 = -40 and P4 = -45.",
+              "Verified full state controllability of the inverted model via the controllability matrix Qc and derived the open-loop characteristic polynomial.",
+              "Computed the feedback gain matrix K independently in MATLAB using both the Transformation Matrix T method and the Companion Matrix (controllable canonical form) method, confirming matching gains K ≈ [-4.42, 49.27, -1.87, 3.26].",
+              "Implemented and tested the controller on the laboratory Quanser QUBE-Servo 3, comparing pendulum angle α(t) and motor actuation voltage u(t) across gain tunings."
+            ],
+            de: [
+              "Linearisierung der Bewegungsgleichungen um die Ruhelage (θ = 0, α = 0) und HIL-Validierung des 4-Zustands-Modells am Quanser QUBE-Servo 3 in Simulink mit einem 1-V-, 1-Hz-Rechtecksignal.",
+              "Umrechnung der Vorgaben (%MP = 6,81 %, tss = 1,54 s) in gewünschte Pole des geschlossenen Regelkreises: dominantes Polpaar P1,2 = -2,5974 ± j3,0367 (ζ ≈ 0,65, ωn ≈ 3,996 rad/s) sowie schnelle Pole P3 = -40 und P4 = -45.",
+              "Nachweis der vollständigen Steuerbarkeit des inversen Modells über die Steuerbarkeitsmatrix Qc und Bestimmung des charakteristischen Polynoms.",
+              "Unabhängige Berechnung der Verstärkungsmatrix K in MATLAB mit der Transformationsmatrix-T-Methode und der Begleitmatrix-Methode (Regelungsnormalform) mit übereinstimmendem Ergebnis K ≈ [-4,42; 49,27; -1,87; 3,26].",
+              "Implementierung und Labortests am Quanser QUBE-Servo 3 mit Auswertung von Pendelwinkel α(t) und Motorspannung u(t) für unterschiedliche K-Abstimmungen."
+            ],
+            es: [
+              "Linealización de las ecuaciones de movimiento alrededor del equilibrio (θ = 0, α = 0) y validación del modelo de 4 estados en el Quanser QUBE-Servo 3 mediante Simulink HIL con onda cuadrada de 1 V y 1 Hz.",
+              "Cálculo de los polos deseados a partir de %MP = 6.81 % y tss = 1.54 s: par dominante P1,2 = -2.5974 ± j3.0367 (ζ ≈ 0.65, ωn ≈ 3.996 rad/s) y polos rápidos no dominantes P3 = -40 y P4 = -45.",
+              "Verificación de la controlabilidad completa del modelo invertido mediante la matriz de controlabilidad Qc y obtención de la ecuación característica.",
+              "Cálculo de la matriz de ganancia K en MATLAB por dos métodos independientes — Matriz de Transformación T y Matriz Compañera (forma canónica controlable) — confirmando resultados consistentes K ≈ [-4.42, 49.27, -1.87, 3.26].",
+              "Implementación y pruebas en laboratorio sobre el Quanser QUBE-Servo 3, comparando la respuesta del ángulo del péndulo α(t) y el voltaje de control del motor u(t) entre ajustes de ganancia."
+            ]
+          },
+          results: {
+            en: [
+              "Both analytical MATLAB methods (Transformation Matrix T and Companion Matrix) converged to the same gain vector K ≈ [-4.42, 49.27, -1.87, 3.26].",
+              "Achieved reliable upright stabilization (α → 0 rad) on the physical Quanser QUBE-Servo 3 after swing-up.",
+              "The lab-tuned gain K delivered faster stabilization (settling around ~2.2 s from start), stronger damping, smoother control effort and fewer oscillations than the initial gain."
+            ],
+            de: [
+              "Beide analytischen MATLAB-Verfahren (Transformationsmatrix T und Begleitmatrix) lieferten konsistente Verstärkungen K ≈ [-4,42; 49,27; -1,87; 3,26].",
+              "Zuverlässige Stabilisierung in der aufrechten Gleichgewichtslage (α → 0 rad) am physischen Quanser QUBE-Servo 3 nach dem Aufschwingen.",
+              "Die im Labor feinabgestimmte Verstärkung K erzielte eine schnellere Stabilisierung (~2,2 s ab Start), höhere Dämpfung, geringeren Stellaufwand und deutlich ruhigere Schwingungen."
+            ],
+            es: [
+              "Ambos métodos analíticos en MATLAB (Matriz de Transformación T y Matriz Compañera) coincidieron en la matriz de ganancia K ≈ [-4.42, 49.27, -1.87, 3.26].",
+              "Estabilización vertical confiable (α → 0 rad) en el equipo físico Quanser QUBE-Servo 3 tras el levantamiento inicial.",
+              "La ganancia K ajustada en laboratorio logró una estabilización más rápida (~2.2 s desde el inicio), mayor amortiguamiento, señal de control más uniforme y menor esfuerzo del motor."
+            ]
+          },
+          contribution: {
+            en: [
+              "Five-person engineering team (MR2025B Control Systems Design): contributed to state-space modeling, MATLAB pole-placement gain computations and hands-on HIL laboratory validation on the Quanser QUBE-Servo 3."
+            ],
+            de: [
+              "Fünfköpfiges Ingenieurteam (MR2025B Regelungstechnik): Mitarbeit an Zustandsraummodellierung, MATLAB-Berechnung der Polvorgabe-Verstärkung K und praktischer HIL-Laborvalidierung am Quanser QUBE-Servo 3."
+            ],
+            es: [
+              "Equipo de ingeniería de 5 integrantes (MR2025B Diseño de Sistemas de Control): participación en el modelado en espacio de estados, el cálculo de la matriz de ganancia K en MATLAB y la validación experimental HIL en laboratorio con el Quanser QUBE-Servo 3."
+            ]
+          },
+          learnings: {
+            en: [
+              "Understanding each step of state-space pole placement individually makes it possible to translate theory directly into working hardware control.",
+              "Observing the Quanser QUBE-Servo 3 in the lab highlighted how sensitive an unstable plant is to gain selection K and how linear models deviate from real nonlinear dynamics."
+            ],
+            de: [
+              "Das schrittweise Verständnis der Polvorgabe im Zustandsraum ermöglicht die direkte Übertragung der Theorie auf reale Regelungshardware.",
+              "Die Versuche am Quanser QUBE-Servo 3 zeigten anschaulich, wie stark die Wahl der Verstärkungsmatrix K die Stabilität eines instabilen Systems prägt und wo lineare Modelle von der realen Dynamik abweichen."
+            ],
+            es: [
+              "Comprender de manera individual cada procedimiento teórico del control en espacio de estados permite llevarlo con éxito a una implementación experimental real.",
+              "Las pruebas en laboratorio evidenciaron el impacto directo de las ganancias K en la estabilidad de un sistema inestable y las diferencias entre modelos lineales y plantas físicas no lineales."
+            ]
+          }
+        }
       }
     ],
 
@@ -999,6 +1356,71 @@
             es: "Selección de herramientas de efector final, alimentación de máquinas e implementación de celdas industriales."
           },
           file: null
+        }
+      ],
+      recognitions: [
+        {
+          name: {
+            en: "25th Expo Ingenierías — EXOSUPPORT Exhibitor",
+            de: "25. Expo Ingenierías — Ausstellerin EXOSUPPORT",
+            es: "25.ª Expo Ingenierías — Expositora EXOSUPPORT"
+          },
+          issuer: "Tecnológico de Monterrey (EIC)",
+          level: {
+            en: "Selected Exhibitor",
+            de: "Ausgewählte Ausstellerin",
+            es: "Expositora seleccionada"
+          },
+          date: "06/2025",
+          status: "award",
+          description: {
+            en: "Selected by the School of Engineering and Sciences (Monterrey Region) to exhibit the EXOSUPPORT wearable exoskeleton prototype (LightMove).",
+            de: "Ausgewählt von der School of Engineering and Sciences (Region Monterrey) zur Präsentation des Exoskelett-Prototyps EXOSUPPORT (LightMove).",
+            es: "Seleccionada por la Escuela de Ingeniería y Ciencias (Región Monterrey) para exponer el prototipo de exoesqueleto EXOSUPPORT (LightMove)."
+          },
+          file: "assets/certificates/expo-ingenierias-2025.pdf"
+        },
+        {
+          name: {
+            en: "IMPULSO 36 — Corporate to Startup",
+            de: "IMPULSO 36 — Corporate to Startup",
+            es: "IMPULSO 36 — Corporate to Startup"
+          },
+          issuer: "Tec de Monterrey • IMPULSO 36",
+          level: {
+            en: "Course (NeuroVitals)",
+            de: "Kurs (NeuroVitals)",
+            es: "Curso (NeuroVitals)"
+          },
+          date: "05/2026",
+          status: "verified",
+          description: {
+            en: "Successfully completed the Corporate to Startup course during the IMPULSO 36 engineering conference, endorsed by the Mechanical Engineering program and NeuroVitals.",
+            de: "Erfolgreicher Abschluss des Kurses „Corporate to Startup“ auf der Ingenieurkonferenz IMPULSO 36, unterstützt vom Studiengang Maschinenbau und NeuroVitals.",
+            es: "Curso Corporate to Startup completado exitosamente durante el congreso IMPULSO 36, respaldado por la carrera de Ingeniería Mecánica y NeuroVitals."
+          },
+          file: "assets/certificates/impulso36-corporate-to-startup-2026.pdf"
+        },
+        {
+          name: {
+            en: "National Biomechanics Day",
+            de: "Nationaler Tag der Biomechanik",
+            es: "Día Nacional de la Biomecánica"
+          },
+          issuer: "Tec de Monterrey • SHIELD",
+          level: {
+            en: "Event Participation",
+            de: "Teilnahme",
+            es: "Participación"
+          },
+          date: "04/2025",
+          status: "award",
+          description: {
+            en: "Recognition awarded by SHIELD Innovative Motion Analysis for participating in the National Biomechanics Day in Monterrey.",
+            de: "Anerkennung von SHIELD Innovative Motion Analysis für die Teilnahme am Nationalen Tag der Biomechanik in Monterrey.",
+            es: "Reconocimiento otorgado por SHIELD Innovative Motion Analysis por su participación en el Día Nacional de la Biomecánica en Monterrey."
+          },
+          file: "assets/certificates/dia-nacional-biomecanica-2025.pdf"
         }
       ]
     }
