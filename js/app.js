@@ -68,6 +68,7 @@
     system: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"/>',
     language: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"/>',
     badge: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/>',
+    award: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>',
     check: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 13l4 4L19 7"/>',
     arrowL: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M15 19l-7-7 7-7"/>',
     arrowR: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 5l7 7-7 7"/>',
@@ -129,18 +130,17 @@
   function renderGallery() {
     var grid = $("#personalGalleryGrid");
     if (!grid) return;
-    var featuredIndex = 4; // 5th photo is shown as tall feature tile
-    grid.innerHTML = DATA.gallery.map(function (item, i) {
+    grid.innerHTML = DATA.gallery.map(function (item) {
       var caption = tr(item.caption);
-      var featured = i === featuredIndex;
-      var order = featured ? 3 : (i < 3 ? i : i + 1);
+      var portrait = !!item.portrait;
+      var hasBadge = !!item.badge;
       return (
         '<figure class="group relative rounded-xl overflow-hidden bg-slate-200 border border-slate-200 m-0 ' +
-        (featured ? "row-span-2" : "aspect-[4/3]") + '" style="order:' + order + '">' +
+        (portrait ? "aspect-[3/4]" : "aspect-[4/3]") + '">' +
           '<img src="' + item.src + '" alt="' + escapeHtml(caption) + '" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover ' +
-          (featured ? "object-[50%_40%]" : "") + ' group-hover:scale-105 transition-transform duration-500" />' +
-          '<figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-900/90 via-slate-900/45 to-transparent p-2.5 ' + (featured ? "pt-8" : "") + '">' +
-            (featured ? '<span class="inline-flex items-center gap-1 mb-1 px-1.5 py-0.5 rounded bg-emerald-500/90 text-white font-mono text-[9px] font-bold uppercase tracking-wider">' + icon("badge", "w-3 h-3") + " " + escapeHtml(t("nav.certs")) + "</span>" : "") +
+          (hasBadge ? "object-[50%_40%]" : "object-center") + ' group-hover:scale-105 transition-transform duration-500" />' +
+          '<figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-900/90 via-slate-900/45 to-transparent p-2.5 ' + (portrait ? "pt-8" : "") + '">' +
+            (hasBadge ? '<span class="inline-flex items-center gap-1 mb-1 px-1.5 py-0.5 rounded bg-emerald-500/90 text-white font-mono text-[9px] font-bold uppercase tracking-wider">' + icon("badge", "w-3 h-3") + " " + escapeHtml(t("nav.certs")) + "</span>" : "") +
             '<p class="text-[11px] sm:text-xs font-medium text-white leading-tight">' + escapeHtml(caption) + "</p>" +
           "</figcaption>" +
         "</figure>"
@@ -601,11 +601,15 @@
   function certCard(c, kind) {
     var statusMap = {
       verified: { label: t("certs.verified"), cls: "bg-emerald-50 text-emerald-700 border-emerald-200" },
+      award: { label: t("certs.award"), cls: "bg-amber-50 text-amber-700 border-amber-200" },
       progress: { label: t("certs.inProgress"), cls: "bg-sky-50 text-sky-700 border-sky-200" },
       pending: { label: t("certs.pending"), cls: "bg-amber-50 text-amber-700 border-amber-200" }
     };
     var s = statusMap[c.status] || statusMap.verified;
-    var accent = kind === "lang" ? "bg-emerald-500/10 text-emerald-600" : "bg-brand-600/10 text-brand-600";
+    var accent = kind === "lang"
+      ? "bg-emerald-500/10 text-emerald-600"
+      : (kind === "recog" ? "bg-amber-500/10 text-amber-600" : "bg-brand-600/10 text-brand-600");
+    var iconName = kind === "lang" ? "language" : (kind === "recog" ? "award" : "badge");
     var action = c.file
       ? '<a href="' + c.file + '" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-1.5 w-full px-3 py-2 rounded-lg bg-slate-900 hover:bg-brand-600 text-white text-xs font-semibold transition-colors">' + icon("file", "w-4 h-4") + escapeHtml(t("certs.view")) + "</a>"
       : '<a href="#contact" class="inline-flex items-center justify-center gap-1.5 w-full px-3 py-2 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-600 text-xs font-semibold transition-colors">' + icon("mail", "w-4 h-4") + escapeHtml(t("certs.onRequest")) + "</a>";
@@ -613,14 +617,14 @@
     return (
       '<article class="bg-white rounded-2xl border ' + (c.status === "pending" ? "border-dashed border-slate-300" : "border-slate-200") + ' shadow-sm p-5 flex flex-col hover:shadow-md hover:border-brand-200 transition-all">' +
         '<div class="flex items-start justify-between gap-3 mb-4">' +
-          '<div class="w-10 h-10 rounded-xl ' + accent + ' flex items-center justify-center shrink-0">' + icon(kind === "lang" ? "language" : "badge", "w-5 h-5") + "</div>" +
+          '<div class="w-10 h-10 rounded-xl ' + accent + ' flex items-center justify-center shrink-0">' + icon(iconName, "w-5 h-5") + "</div>" +
           '<span class="px-2 py-0.5 rounded-full border text-[10px] font-mono font-bold uppercase tracking-wider ' + s.cls + '">' + escapeHtml(s.label) + "</span>" +
         "</div>" +
         '<h4 class="font-bold text-slate-900 leading-snug">' + fmt(tr(c.name)) + "</h4>" +
         '<dl class="mt-3 space-y-1.5 text-xs">' +
-          '<div class="flex justify-between gap-3"><dt class="text-slate-500">' + escapeHtml(t("certs.issuer")) + '</dt><dd class="font-medium text-slate-800 text-right">' + fmt(c.issuer) + "</dd></div>" +
-          '<div class="flex justify-between gap-3"><dt class="text-slate-500">' + escapeHtml(t("certs.level")) + '</dt><dd class="font-mono font-semibold text-brand-700 text-right">' + fmt(c.level) + "</dd></div>" +
-          '<div class="flex justify-between gap-3"><dt class="text-slate-500">' + escapeHtml(t("certs.date")) + '</dt><dd class="font-mono text-slate-800 text-right">' + fmt(c.date) + "</dd></div>" +
+          '<div class="flex justify-between gap-3"><dt class="text-slate-500">' + escapeHtml(t("certs.issuer")) + '</dt><dd class="font-medium text-slate-800 text-right">' + fmt(tr(c.issuer)) + "</dd></div>" +
+          '<div class="flex justify-between gap-3"><dt class="text-slate-500">' + escapeHtml(t("certs.level")) + '</dt><dd class="font-mono font-semibold text-brand-700 text-right">' + fmt(tr(c.level)) + "</dd></div>" +
+          '<div class="flex justify-between gap-3"><dt class="text-slate-500">' + escapeHtml(t("certs.date")) + '</dt><dd class="font-mono text-slate-800 text-right">' + fmt(tr(c.date)) + "</dd></div>" +
         "</dl>" +
         '<p class="text-xs text-slate-600 leading-relaxed mt-3">' + fmt(tr(c.description)) + "</p>" +
         '<div class="mt-auto pt-4 no-print">' + action + "</div>" +
@@ -631,11 +635,15 @@
   function renderCertificates() {
     var langGrid = $("#certLangGrid");
     var techGrid = $("#certTechGrid");
+    var recogGrid = $("#certRecogGrid");
+    var recogs = DATA.certificates.recognitions || [];
     if (langGrid) langGrid.innerHTML = DATA.certificates.languages.map(function (c) { return certCard(c, "lang"); }).join("");
     if (techGrid) techGrid.innerHTML = DATA.certificates.technical.map(function (c) { return certCard(c, "tech"); }).join("");
-    var lc = $("#certLangCount"), tc = $("#certTechCount");
+    if (recogGrid) recogGrid.innerHTML = recogs.map(function (c) { return certCard(c, "recog"); }).join("");
+    var lc = $("#certLangCount"), tc = $("#certTechCount"), rc = $("#certRecogCount");
     if (lc) lc.textContent = DATA.certificates.languages.filter(function (c) { return c.status !== "pending"; }).length;
     if (tc) tc.textContent = DATA.certificates.technical.filter(function (c) { return c.status !== "pending"; }).length;
+    if (rc) rc.textContent = recogs.filter(function (c) { return c.status !== "pending"; }).length;
   }
 
   /* ---------------------------------------------------------------
