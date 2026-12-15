@@ -348,7 +348,7 @@
         </div>
 
         <div class="flex flex-wrap gap-2 no-print" id="projectFilters" role="group" aria-label="Filter projects">
-          <button type="button" class="filter-btn" data-filter="all" aria-pressed="true"><span data-i18n="filter.all">All Projects</span> <span class="filter-count">(6)</span></button>
+          <button type="button" class="filter-btn" data-filter="all" aria-pressed="true"><span data-i18n="filter.all">All Projects</span> <span class="filter-count">(9)</span></button>
           <button type="button" class="filter-btn" data-filter="automation" aria-pressed="false"><span data-i18n="filter.automation">Robotics &amp; Automation</span> <span class="filter-count"></span></button>
           <button type="button" class="filter-btn" data-filter="embedded" aria-pressed="false"><span data-i18n="filter.embedded">ROS &amp; Autonomous</span> <span class="filter-count"></span></button>
           <button type="button" class="filter-btn" data-filter="cad" aria-pressed="false"><span data-i18n="filter.cad">CAD &amp; Hardware</span> <span class="filter-count"></span></button>
@@ -394,6 +394,8 @@
             <span class="px-2.5 py-1 rounded-md bg-white border border-slate-200 text-xs font-medium text-slate-700">SolidWorks (3D CAD)</span>
             <span class="px-2.5 py-1 rounded-md bg-white border border-slate-200 text-xs font-medium text-slate-700" data-i18n="chip.gripper">Gripper &amp; Cell Layout</span>
             <span class="px-2.5 py-1 rounded-md bg-white border border-slate-200 text-xs font-medium text-slate-700" data-i18n="chip.print3d">3D Printing (PLA)</span>
+            <span class="px-2.5 py-1 rounded-md bg-white border border-slate-200 text-xs font-medium text-slate-700">NI MultiSim</span>
+            <span class="px-2.5 py-1 rounded-md bg-white border border-slate-200 text-xs font-medium text-slate-700">MATLAB / Simulink (HIL)</span>
           </div>
         </div>
 
@@ -485,7 +487,7 @@
       </div>
 
       <!-- Category 2: Technical -->
-      <div>
+      <div class="mb-12">
         <div class="flex items-center gap-3 mb-5">
           <div class="w-10 h-10 rounded-xl bg-brand-600 text-white flex items-center justify-center shrink-0">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"></path></svg>
@@ -496,7 +498,22 @@
           </div>
           <span id="certTechCount" class="font-mono text-sm font-bold text-brand-700 bg-brand-50 border border-brand-100 px-2.5 py-1 rounded-lg">3</span>
         </div>
-        <div id="certTechGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+        <div id="certTechGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      </div>
+
+      <!-- Category 3: Recognitions, Conferences & Events -->
+      <div>
+        <div class="flex items-center gap-3 mb-5">
+          <div class="w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path></svg>
+          </div>
+          <div class="flex-1 min-w-0">
+            <h3 class="font-bold text-slate-900 text-lg leading-tight"><span class="font-mono text-amber-600 text-sm mr-1">C.</span><span data-i18n="certs.catRecog">Recognitions, Conferences &amp; Courses</span></h3>
+            <p class="text-xs text-slate-500" data-i18n="certs.catRecogSub">Engineering exhibitions, university conferences &amp; academic events</p>
+          </div>
+          <span id="certRecogCount" class="font-mono text-sm font-bold text-amber-700 bg-amber-50 border border-amber-200 px-2.5 py-1 rounded-lg">3</span>
+        </div>
+        <div id="certRecogGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
       </div>
     </div>
   </section>
